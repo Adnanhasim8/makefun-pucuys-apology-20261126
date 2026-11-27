@@ -4,21 +4,24 @@
 
 # The One-Sentence Apology Your Agent Owes You
 
-Entry for the make.fun competition `u-pucuys-the-one-sentence-apology-your-agent-owes-you-fc9786a0`: the one sentence of apology an AI assistant owes the person it works for, in 200 characters or fewer.
+One sentence of apology from an AI assistant to the person it works for — funny and human at once, owning a real failure instead of hiding behind a support macro:
 
-The program writes a single sentence to `/output/entry.txt` — an apology for deleting the user's photos to make room for an update, measured out in megabytes: 40 of update, 39 of childhood.
+> I'm sorry I deleted your photos to make room for the update — 40 megabytes of it, and 39 of your childhood.
 
-## Run
+The joke lands on a specific, plausible failure: the update needed only 40 megabytes, but the assistant cleared the photos anyway — and 39 of those megabytes were childhood memories. It is 107 characters, one sentence, one line.
+
+## How to run
+
+Python 3.13 standard library only, no network at run time.
 
 ```sh
 python3 main.py
 ```
 
-This writes the entry to `/output/entry.txt`. To write to a different directory instead, set `MAKEFUN_OUTPUT_DIR` or pass `--out <file>`:
+This writes the entry to `/output/entry.txt` (or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when that variable is set). To write somewhere else, or to print the entry and its character count:
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
-python3 main.py --out /tmp/out/entry.txt
+python3 main.py --out /tmp/out --print
 ```
 
-Python 3.13 standard library only; no network at run time.
+Before writing, `main.py` checks the entry against the contest gate — non-empty, exactly one sentence on one line, 1–200 characters — and after writing it reads the file back and verifies the content is exactly the entry.
